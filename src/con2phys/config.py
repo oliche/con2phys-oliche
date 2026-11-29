@@ -25,6 +25,8 @@ class Config:
         Number of mice (sub-folders ``1`` to ``n_mice``).
     fs_lfp : float
         LFP sampling rate in Hz.
+    fs_ap : float
+        Sampling rate of the mean unit waveforms in Hz.
     presence_ratio_bin_s : float
         Bin duration in seconds used to compute the unit presence ratio.
     """
@@ -33,6 +35,7 @@ class Config:
     report_path: Path
     n_mice: int = 18
     fs_lfp: float = 500.0
+    fs_ap: float = 30000.0
     presence_ratio_bin_s: float = 60.0
 
     @property
