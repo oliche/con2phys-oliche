@@ -35,13 +35,13 @@ _Shared approaches, inclusion criteria and statistical conventions used across q
 
 | Question | Answer | Confidence |
 |---|---|---|
-| [Q1. Lowest firing rate](questions/q01.md) | Brain area 2 | |
+| [Q1. Lowest firing rate](questions/q01.md) | ✅ Brain area 2 | |
 | [Q2. Broadband LFP power](questions/q02.md) | | |
 | [Q3. Ripple density](questions/q03.md) | | |
-| [Q4. Pairwise spike interactions](questions/q04.md) | Brain area 3 | |
+| [Q4. Pairwise spike interactions](questions/q04.md) | ✅ Brain area 3 | |
 | [Q5. Undirected connectivity](questions/q05.md) | | |
 | [Q6. Directed connectivity](questions/q06.md) | | |
-| [Q7. Fast-spiking interneurons](questions/q07.md) | Brain area 3 | |
+| [Q7. Fast-spiking interneurons](questions/q07.md) | ✅ Brain area 3 | |
 | [Q8. Theta phase locking](questions/q08.md) | | |
 | [Q9. E/I ratio](questions/q09.md) | | |
 | [Q10. Intrinsic timescale](questions/q10.md) | | |
