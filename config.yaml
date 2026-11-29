@@ -1,0 +1,7 @@
+# Root folder of the dataset: one sub-folder per mouse (1..18)
+data_path: '/Volumes/Extreme SSD/con2phys/data'
+# Quarto report folder, relative to the project root (figures go to report/figures)
+report_path: 'report'
+n_mice: 18
+# LFP sampling rate (Hz)
+fs_lfp: 500

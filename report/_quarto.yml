@@ -1,0 +1,20 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "con2phys"
+  sidebar:
+    style: docked
+    search: true
+    contents:
+      - index.md
+      - section: "Questions"
+        contents: "questions/q*.md"
+      - meta.md
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    number-sections: false
