@@ -8,11 +8,18 @@ figures to `report/figures`.
 
 ## Dataset
 
-- 18 mice, 3 brain areas per mouse.
-- Spikes: 1449 units in total (area 1: 649, area 2: 478, area 3: 322), all areas recorded in all 18 mice.
-- LFP: one file per area, sampled at 500 Hz, ~56 min per recording.
-- Trials: 10373 trials across mice, with variables A, B, C and event times
+- 18 mice, one recording per mouse (55–101 min, median ~71 min, ~22 h in total), with the 3 brain
+  areas recorded simultaneously in every mouse.
+- 54 LFP datasets (18 mice × 3 areas), `n_channels × n_samples` at 500 Hz, spanning the spike recording.
+- 1449 units and 44.3 M spikes; every unit has an area label and spikes.
+- 10373 trials (408–994 per mouse), with variables A, B, C and event times
   (`trial_start`, `stim_start`, `outcome`, `trial_end`).
+
+| Area | Units | Units/mouse (min–max) | LFP channels | LFP ch/mouse (min–max) |
+|---|---|---|---|---|
+| 1 | 649 | 14–69 | 453 | 10–35 |
+| 2 | 478 | 5–57 | 593 | 15–50 |
+| 3 | 322 | 7–49 | 816 | 37–55 |
 
 ![Dataset overview: unit counts per area, firing-rate distributions across all units, and median LFP
 power spectrum per area for mouse 1 (`scripts/q00_dataset_summary.py`).](figures/2026-11-29_q00_dataset_summary.png)
@@ -31,7 +38,7 @@ _Shared approaches, inclusion criteria and statistical conventions used across q
 | [Q1. Lowest firing rate](questions/q01.md) | Brain area 2 | |
 | [Q2. Broadband LFP power](questions/q02.md) | | |
 | [Q3. Ripple density](questions/q03.md) | | |
-| [Q4. Pairwise spike interactions](questions/q04.md) | | |
+| [Q4. Pairwise spike interactions](questions/q04.md) | Brain area 3 | |
 | [Q5. Undirected connectivity](questions/q05.md) | | |
 | [Q6. Directed connectivity](questions/q06.md) | | |
 | [Q7. Fast-spiking interneurons](questions/q07.md) | | |
