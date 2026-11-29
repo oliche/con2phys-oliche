@@ -44,7 +44,7 @@ _Shared approaches, inclusion criteria and statistical conventions used across q
 | [Q7. Fast-spiking interneurons](questions/q07.md) | ✅ Brain area 3 | |
 | [Q8. Theta phase locking](questions/q08.md) | | |
 | [Q9. E/I ratio](questions/q09.md) | ✅ Not enough data / no differences | |
-| [Q10. Intrinsic timescale](questions/q10.md) | | |
+| [Q10. Intrinsic timescale](questions/q10.md) | ✅ Brain area 3 | |
 | [Q11. Variable A information](questions/q11.md) | | |
 | [Q12. Variable C decoding](questions/q12.md) | | |
 | [Q13. Dimensionality](questions/q13.md) | | |
