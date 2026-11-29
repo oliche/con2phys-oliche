@@ -18,7 +18,7 @@ import seaborn as sns
 import statsmodels.formula.api as smf
 
 from con2phys import load_all_units, load_config
-from con2phys.plotting import AREA_COLORS, figsize_mm, save_figure, set_style
+from con2phys.plotting import AREA_COLORS, figsize_mm, mirrored_cmap, save_figure, set_style
 from con2phys.stats import cohen_d
 
 DATE = "2026-11-29"
@@ -48,12 +48,12 @@ save_figure(fig, f"{DATE}_q01_firing_rates")
 
 # %% per area geometric mean with 95% C.I., pairwise contrasts (p from the mixed model, Cohen's d)
 AREAS = (1, 2, 3)
-means, pvals, dvals = [], {}, {}
+means, pvals, dvals, log2_ratios = [], {}, {}, {}
 for estimate, d in df.groupby("estimate"):
     fit = smf.mixedlm("log_rate ~ 0 + C(brain_area)", d, groups=d["mouse_id"]).fit()
     ci = fit.conf_int()
     x = {a: d.loc[d["brain_area"] == a, "log_rate"] for a in AREAS}
-    p, dz = (pd.DataFrame(np.nan, index=AREAS, columns=AREAS) for _ in range(2))
+    p, dz, log2_ratio = (pd.DataFrame(np.nan, index=AREAS, columns=AREAS) for _ in range(3))
     for i, a in enumerate(AREAS):
         name = f"C(brain_area)[{a}]"
         means.append({
@@ -66,23 +66,35 @@ for estimate, d in df.groupby("estimate"):
                 r[0, [i, j]] = 1, -1
                 p.loc[a, b] = fit.t_test(r).pvalue
                 dz.loc[a, b] = cohen_d(x[a], x[b])
-    pvals[estimate], dvals[estimate] = p, dz
+                log2_ratio.loc[a, b] = (fit.params.iloc[i] - fit.params.iloc[j]) * np.log2(
+                    10
+                )  # log2 rate ratio
+    pvals[estimate], dvals[estimate], log2_ratios[estimate] = p, dz, log2_ratio
 means = pd.DataFrame(means).set_index(["estimate", "brain_area"])
 print(means.to_string(float_format="{:.3g}".format))
 
-# %% figure: pairwise Cohen's d (row area - column area) and p values
-fig, axes = plt.subplots(2, 2, figsize=figsize_mm(140, 110), layout="constrained")
+# %% figure: pairwise log2 ratio of geometric means, Cohen's d (row area - column area) and p values
+# mirrored colormap: color encodes the absolute value, annotations keep the sign
+fig, axes = plt.subplots(2, 3, figsize=figsize_mm(180, 100), layout="constrained")
 for row, estimate in zip(axes, ESTIMATES.values(), strict=True):
-    sns.heatmap(
-        dvals[estimate], annot=True, fmt=".2f", cmap="RdBu_r", center=0, vmin=-0.8, vmax=0.8, square=True,
-        cbar_kws={"label": "Cohen's d"}, ax=row[0],
-    )  # fmt: skip
+    for ax, values, vmax, label in zip(
+        row[:2],
+        (log2_ratios[estimate], dvals[estimate]),
+        (1, 0.8),
+        ("log2 firing rate ratio", "Cohen's d"),
+        strict=True,
+    ):
+        sns.heatmap(
+            values, annot=True, fmt=".2f", cmap=mirrored_cmap(), vmin=-vmax, vmax=vmax, square=True,
+            cbar_kws={"label": label}, ax=ax,
+        )  # fmt: skip
     sns.heatmap(
         -np.log10(pvals[estimate]), annot=pvals[estimate].map("{:.1e}".format), fmt="", cmap="viridis",
-        vmin=0, vmax=25, square=True, cbar_kws={"label": "-log10(p)"}, ax=row[1],
+        vmin=0, vmax=25, square=True, cbar_kws={"label": "-log10(p)"}, ax=row[2],
     )  # fmt: skip
-    row[0].set(title=f"{estimate}: effect size (row - column)")
-    row[1].set(title=f"{estimate}: p value")
+    row[0].set(title=f"{estimate}: rate ratio")
+    row[1].set(title=f"{estimate}: effect size")
+    row[2].set(title=f"{estimate}: p value")
     for ax in row:
         ax.set(xlabel="Brain area", ylabel="Brain area")
 save_figure(fig, f"{DATE}_q01_pairwise_stats")

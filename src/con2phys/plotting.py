@@ -3,8 +3,11 @@
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
+import seaborn as sns
 from ibl_style.style import figure_style
 from ibl_style.utils import MM_TO_INCH
+from matplotlib.colors import ListedColormap
 
 from con2phys.config import load_config
 
@@ -33,6 +36,23 @@ def figsize_mm(width: float = 180, height: float = 60) -> tuple[float, float]:
         Figure size in inches, to pass as ``figsize``.
     """
     return width * MM_TO_INCH, height * MM_TO_INCH
+
+
+def mirrored_cmap(name: str = "rocket_r") -> ListedColormap:
+    """Diverging colormap with the same colors on both sides of zero, so that color encodes |value|.
+
+    Parameters
+    ----------
+    name : str
+        Sequential seaborn / matplotlib colormap, light for small values.
+
+    Returns
+    -------
+    ListedColormap
+        Colormap to use with symmetric ``vmin=-vmax`` limits.
+    """
+    colors = sns.color_palette(name, as_cmap=True)(np.linspace(0, 1, 128))
+    return ListedColormap(np.vstack([colors[::-1], colors]))
 
 
 def save_figure(fig: plt.Figure, name: str, folder: str | Path | None = None, **kwargs) -> Path:
