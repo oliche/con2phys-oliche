@@ -1,7 +1,11 @@
 """LFP processing helpers."""
 
 import numpy as np
+import scipy.fft
+from ibldsp.fourier import fshift
 from scipy.signal import welch
+
+ADC_PERIOD = 12  # number of channels sampled sequentially by the same ADC
 
 
 def power_spectrum(
@@ -32,3 +36,109 @@ def power_spectrum(
     if reduce is not None and sig.ndim == 2:
         sig = getattr(np, reduce)(sig, axis=0)
     return welch(sig, fs=fs, nperseg=nperseg or int(2 * fs), axis=-1)
+
+
+def channel_delays(
+    lfp: np.ndarray, fs: float, band: tuple[float, float] = (10, 80), ns: int = 1000, nseg: int = 300
+) -> np.ndarray:
+    """Estimate the time delay between adjacent channels from the phase of their cross-spectrum.
+
+    The cross-spectrum of each pair of adjacent channels is averaged over ``nseg`` Hanning-tapered
+    segments spread over the recording. The delay is the slope of a phase regression through the
+    origin, weighted by ``coherence / (1 - coherence)``, within ``band``.
+
+    Parameters
+    ----------
+    lfp : np.ndarray
+        LFP traces, shape ``(n_channels, n_samples)``, may be a memmap.
+    fs : float
+        Sampling rate in Hz.
+    band : tuple[float, float]
+        Frequency band (Hz) used for the phase regression.
+    ns : int
+        Segment length in samples.
+    nseg : int
+        Number of segments.
+
+    Returns
+    -------
+    np.ndarray
+        Delay of channel ``i + 1`` relative to channel ``i`` in samples (positive: lagging),
+        shape ``(n_channels - 1,)``.
+    """
+    f = scipy.fft.rfftfreq(ns, 1 / fs)
+    ib = (f >= band[0]) & (f <= band[1])
+    sxy, pxx = 0, 0
+    for s in np.linspace(0, lfp.shape[1] - ns, nseg).astype(int):
+        x = scipy.fft.rfft(np.asarray(lfp[:, s : s + ns]) * np.hanning(ns), axis=-1)[:, ib]
+        sxy = sxy + x[1:] * np.conj(x[:-1])
+        pxx = pxx + np.abs(x) ** 2
+    coh = np.abs(sxy) ** 2 / (pxx[1:] * pxx[:-1])
+    w, omega = coh / (1 - coh), 2 * np.pi * f[ib] / fs
+    return -np.sum(w * omega * np.angle(sxy), axis=1) / np.sum(w * omega**2, axis=1)
+
+
+def adc_cycle(delays: np.ndarray, period: int = ADC_PERIOD) -> np.ndarray:
+    """Infer the position of each channel in the ADC sampling cycle from adjacent-channel delays.
+
+    The expected delay pattern is a sawtooth: +1 step between consecutive channels of a cycle and
+    ``-(period - 1)`` steps at each cycle reset. The cycle offset best correlated with the measured
+    delays is selected.
+
+    Parameters
+    ----------
+    delays : np.ndarray
+        Adjacent-channel delays, see :func:`channel_delays`, shape ``(n_channels - 1,)``.
+    period : int
+        Number of channels per ADC cycle.
+
+    Returns
+    -------
+    np.ndarray
+        Position of each channel in the sampling cycle (0 to ``period - 1``), shape ``(n_channels,)``.
+    """
+    k = np.arange(delays.size + 1)
+    cycles = [(k + o) % period for o in range(period)]
+    return cycles[np.argmax([np.dot(np.diff(c), delays) for c in cycles])]
+
+
+def adc_step(delays: np.ndarray, cycle: np.ndarray) -> float:
+    """Estimate the delay between consecutive channels of an ADC cycle.
+
+    Least-squares fit of the adjacent-channel delays with a sawtooth (``np.diff(cycle)``: +1 within
+    a cycle, ``-(period - 1)`` at resets) plus a constant absorbing the spatial propagation delay.
+
+    Parameters
+    ----------
+    delays : np.ndarray
+        Adjacent-channel delays in samples, see :func:`channel_delays`, shape ``(n_channels - 1,)``.
+    cycle : np.ndarray
+        Position of each channel in the sampling cycle, see :func:`adc_cycle`.
+
+    Returns
+    -------
+    float
+        Delay step in samples.
+    """
+    design = np.c_[np.ones(delays.size), np.diff(cycle)]
+    return np.linalg.lstsq(design, delays, rcond=None)[0][1]
+
+
+def adc_correct(lfp: np.ndarray, cycle: np.ndarray, step: float) -> np.ndarray:
+    """Realign channels sampled sequentially, by a fractional shift in the frequency domain.
+
+    Parameters
+    ----------
+    lfp : np.ndarray
+        LFP traces, shape ``(n_channels, n_samples)``.
+    cycle : np.ndarray
+        Position of each channel in the sampling cycle, see :func:`adc_cycle`.
+    step : float
+        Delay between consecutive channels of a cycle, in samples.
+
+    Returns
+    -------
+    np.ndarray
+        Realigned LFP, same shape as ``lfp``.
+    """
+    return fshift(np.asarray(lfp), -cycle * step, axis=-1)
