@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 
 from con2phys.config import Config, load_config
+from con2phys.qc import presence_ratio
 
 BRAIN_AREAS = (1, 2, 3)
 
@@ -46,9 +47,11 @@ def load_units(mouse_id: int, config: Config | None = None) -> pd.DataFrame:
     -------
     pd.DataFrame
         One row per unit with columns ``mouse_id``, ``cluster_id``, ``brain_area``,
-        ``n_spikes``, ``firing_rate`` (Hz, over the recording span) and ``waveform``
-        (1-D array per unit).
+        ``n_spikes``, ``firing_rate`` (Hz, over the recording span), ``presence_ratio``
+        (see :func:`con2phys.qc.presence_ratio`, bins of ``config.presence_ratio_bin_s``)
+        and ``waveform`` (1-D array per unit).
     """
+    config = config or load_config()
     folder = _mouse_folder(mouse_id, config)
     ba = np.load(folder.joinpath("brain_area.npy"), allow_pickle=True).item()
     waveforms = np.load(folder.joinpath("waveforms.npy"))
@@ -63,6 +66,9 @@ def load_units(mouse_id: int, config: Config | None = None) -> pd.DataFrame:
             "brain_area": ba["brain_area"],
             "n_spikes": n_spikes,
             "firing_rate": n_spikes / duration,
+            "presence_ratio": presence_ratio(
+                spikes, clusters, ba["cluster_id"], bin_size=config.presence_ratio_bin_s
+            ),
             "waveform": list(waveforms),
         }
     )

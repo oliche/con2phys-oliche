@@ -1,0 +1,88 @@
+"""Q1. Which brain area has the lowest firing rate over the entire recording?
+
+Two firing rate estimates per unit:
+- whole recording: spike count / (last spike - first spike of the mouse recording)
+- present bins: spike count / duration of the 60 s bins containing at least one spike of the unit.
+  All spikes fall in present bins by definition, so this is firing_rate / presence_ratio.
+
+Statistics on log10 firing rates (approximately log-normal), with a linear mixed model including a
+random intercept per mouse (units nested in mice). Means are back-transformed (geometric means, Hz).
+"""
+
+# %%
+import addcopyfighandler  # noqa: F401
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import statsmodels.formula.api as smf
+
+from con2phys import load_all_units, load_config
+from con2phys.plotting import AREA_COLORS, figsize_mm, save_figure, set_style
+from con2phys.stats import cohen_d
+
+DATE = "2026-11-29"
+ESTIMATES = {"firing_rate": "Whole recording", "firing_rate_present": "Present bins"}
+config = load_config()
+set_style()
+
+# %% one row per unit and estimate
+units = load_all_units(config)
+units["firing_rate_present"] = units["firing_rate"] / units["presence_ratio"]
+df = units.melt(
+    id_vars=["mouse_id", "cluster_id", "brain_area"], value_vars=list(ESTIMATES),
+    var_name="estimate", value_name="rate",
+)  # fmt: skip
+df["estimate"] = df["estimate"].map(ESTIMATES)
+df["log_rate"] = np.log10(df["rate"])
+
+# %% figure: per unit firing rate distributions
+fig, axes = plt.subplots(1, 2, figsize=figsize_mm(180, 60), sharey=True, layout="constrained")
+for ax, estimate in zip(axes, ESTIMATES.values(), strict=True):
+    sns.violinplot(
+        df[df["estimate"] == estimate], x="brain_area", y="rate", hue="brain_area", palette=AREA_COLORS,
+        log_scale=True, cut=0, inner="quart", linewidth=0.5, legend=False, ax=ax,
+    )  # fmt: skip
+    ax.set(title=estimate, xlabel="Brain area", ylabel="Firing rate (Hz)")
+save_figure(fig, f"{DATE}_q01_firing_rates")
+
+# %% per area geometric mean with 95% C.I., pairwise contrasts (p from the mixed model, Cohen's d)
+AREAS = (1, 2, 3)
+means, pvals, dvals = [], {}, {}
+for estimate, d in df.groupby("estimate"):
+    fit = smf.mixedlm("log_rate ~ 0 + C(brain_area)", d, groups=d["mouse_id"]).fit()
+    ci = fit.conf_int()
+    x = {a: d.loc[d["brain_area"] == a, "log_rate"] for a in AREAS}
+    p, dz = (pd.DataFrame(np.nan, index=AREAS, columns=AREAS) for _ in range(2))
+    for i, a in enumerate(AREAS):
+        name = f"C(brain_area)[{a}]"
+        means.append({
+            "estimate": estimate, "brain_area": a, "n_units": len(x[a]), "mean_hz": 10 ** fit.params[name],
+            "ci_low_hz": 10 ** ci.loc[name, 0], "ci_high_hz": 10 ** ci.loc[name, 1],
+        })  # fmt: skip
+        for j, b in enumerate(AREAS):
+            if a != b:
+                r = np.zeros((1, fit.k_fe))  # contrast area a - area b
+                r[0, [i, j]] = 1, -1
+                p.loc[a, b] = fit.t_test(r).pvalue
+                dz.loc[a, b] = cohen_d(x[a], x[b])
+    pvals[estimate], dvals[estimate] = p, dz
+means = pd.DataFrame(means).set_index(["estimate", "brain_area"])
+print(means.to_string(float_format="{:.3g}".format))
+
+# %% figure: pairwise Cohen's d (row area - column area) and p values
+fig, axes = plt.subplots(2, 2, figsize=figsize_mm(140, 110), layout="constrained")
+for row, estimate in zip(axes, ESTIMATES.values(), strict=True):
+    sns.heatmap(
+        dvals[estimate], annot=True, fmt=".2f", cmap="RdBu_r", center=0, vmin=-0.8, vmax=0.8, square=True,
+        cbar_kws={"label": "Cohen's d"}, ax=row[0],
+    )  # fmt: skip
+    sns.heatmap(
+        -np.log10(pvals[estimate]), annot=pvals[estimate].map("{:.1e}".format), fmt="", cmap="viridis",
+        vmin=0, vmax=25, square=True, cbar_kws={"label": "-log10(p)"}, ax=row[1],
+    )  # fmt: skip
+    row[0].set(title=f"{estimate}: effect size (row - column)")
+    row[1].set(title=f"{estimate}: p value")
+    for ax in row:
+        ax.set(xlabel="Brain area", ylabel="Brain area")
+save_figure(fig, f"{DATE}_q01_pairwise_stats")

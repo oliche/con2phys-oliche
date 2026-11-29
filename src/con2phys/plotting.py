@@ -3,17 +3,36 @@
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import seaborn as sns
+from ibl_style.style import figure_style
+from ibl_style.utils import MM_TO_INCH
 
 from con2phys.config import load_config
 
 # colorblind-friendly colors for brain areas 1, 2, 3
-AREA_COLORS = {1: "#0072B2", 2: "#E69F00", 3: "#000000"}
+AREA_COLORS = {1: "#0072B2", 2: "#E69F00", 3: "#009E73"}
 
 
 def set_style() -> None:
-    """Apply the project seaborn theme."""
-    sns.set_theme(context="notebook", style="ticks")
+    """Apply the IBL figure style (``ibl_style.style.figure_style``)."""
+    figure_style()
+
+
+def figsize_mm(width: float = 180, height: float = 60) -> tuple[float, float]:
+    """Convert a figure size in millimeters to inches.
+
+    Parameters
+    ----------
+    width : float
+        Figure width in mm: 90 for single column, 180 for double column (IBL guidelines).
+    height : float
+        Figure height in mm, at most 170.
+
+    Returns
+    -------
+    tuple[float, float]
+        Figure size in inches, to pass as ``figsize``.
+    """
+    return width * MM_TO_INCH, height * MM_TO_INCH
 
 
 def save_figure(fig: plt.Figure, name: str, folder: str | Path | None = None, **kwargs) -> Path:

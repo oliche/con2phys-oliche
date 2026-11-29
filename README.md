@@ -18,7 +18,9 @@ Alternatively, set the `CON2PHYS_CONFIG` environment variable to the path of ano
   - `config.py`: loads `config.yaml`
   - `io.py`: loaders for units, spikes, trials and LFPs (per mouse or all mice)
   - `lfp.py`: LFP processing (power spectra)
-  - `plotting.py`: plotting style and figure saving (to `report/figures`)
+  - `qc.py`: unit quality metrics (presence ratio)
+  - `stats.py`: effect sizes (Cohen's d)
+  - `plotting.py`: IBL plotting style (`ibl-style`) and figure saving (to `report/figures`)
 - `report/`: Quarto website, one page per question, figures in `report/figures`
 - `scripts/`: one script per question, e.g. `uv run scripts/q00_dataset_summary.py`
 

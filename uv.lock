@@ -411,6 +411,7 @@ name = "con2phys"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "ibl-style" },
     { name = "matplotlib" },
     { name = "neurodsp" },
     { name = "numpy" },
@@ -432,6 +433,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "ibl-style", specifier = ">=0.1.0" },
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "neurodsp", specifier = ">=2.3.0" },
     { name = "numpy", specifier = ">=2.5.5" },
@@ -578,6 +580,20 @@ wheels = [
 ]
 
 [[package]]
+name = "figrid"
+version = "0.1.7"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "seaborn" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/72/16/22db16b7a23e9160bb6005fcc38d038fa53b02fc45600b8884d67369fae7/figrid-0.1.7.tar.gz", hash = "sha256:aec44525dd0e226f82f06a2b6b79ec04a0610bdcb3f3d3bca407e211208fa122", size = 8233, upload-time = "2025-02-24T01:33:18.098Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/01/71/fe939717bfd85abdaa5c7f6d03d62455af94a338451fb9a176b67061b5a9/figrid-0.1.7-py3-none-any.whl", hash = "sha256:db613a90ac0d482902d3e8e069e5ce2ac961e6f7e1e6a13c1a8fe3ae2b86a5e8", size = 7052, upload-time = "2025-02-24T01:33:15.957Z" },
+]
+
+[[package]]
 name = "fonttools"
 version = "4.69.1"
 source = { registry = "https://pypi.org/simple" }
@@ -693,6 +709,21 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz", hash = "sha256:700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593", size = 141642, upload-time = "2026-11-26T15:58:37.028Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/82/c6/dddba524648da23345e446e6413530474e19e44122dba752d34ae7c4ae57/httpx-0.29.0-py3-none-any.whl", hash = "sha256:6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1", size = 73532, upload-time = "2026-11-26T15:58:35.703Z" },
+]
+
+[[package]]
+name = "ibl-style"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "figrid" },
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "seaborn" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/8c/3f/0a5bbe9b163bb79bf40f44bf5c26463d184c902642204c185c4f4f101b83/ibl_style-0.1.0.tar.gz", hash = "sha256:ce2b2ab01ffe213da913db7465be0d9240f49742167886a8527d859b7b513010", size = 558176, upload-time = "2025-01-15T11:26:36.917Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f6/36/201ba723b2917bdacf76296269ee2074698754a48b3548b9c86f256119f4/ibl_style-0.1.0-py3-none-any.whl", hash = "sha256:896b79040806e98e1599cebb660ca38a1b2ee3d2f113788f2be6c1d3048d6c7d", size = 11358, upload-time = "2025-01-15T11:26:34.162Z" },
 ]
 
 [[package]]

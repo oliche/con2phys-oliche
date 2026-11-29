@@ -25,12 +25,15 @@ class Config:
         Number of mice (sub-folders ``1`` to ``n_mice``).
     fs_lfp : float
         LFP sampling rate in Hz.
+    presence_ratio_bin_s : float
+        Bin duration in seconds used to compute the unit presence ratio.
     """
 
     data_path: Path
     report_path: Path
     n_mice: int = 18
     fs_lfp: float = 500.0
+    presence_ratio_bin_s: float = 60.0
 
     @property
     def figures_path(self) -> Path:

@@ -5,3 +5,5 @@ report_path: 'report'
 n_mice: 18
 # LFP sampling rate (Hz)
 fs_lfp: 500
+# Presence ratio = fraction of time bins (s) with at least one spike
+presence_ratio_bin_s: 60

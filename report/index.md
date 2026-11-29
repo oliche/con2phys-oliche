@@ -28,7 +28,7 @@ _Shared approaches, inclusion criteria and statistical conventions used across q
 
 | Question | Answer | Confidence |
 |---|---|---|
-| [Q1. Lowest firing rate](questions/q01.md) | | |
+| [Q1. Lowest firing rate](questions/q01.md) | Brain area 2 | |
 | [Q2. Broadband LFP power](questions/q02.md) | | |
 | [Q3. Ripple density](questions/q03.md) | | |
 | [Q4. Pairwise spike interactions](questions/q04.md) | | |
