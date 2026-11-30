@@ -1,17 +1,18 @@
 """Q2. Which brain area has the highest broadband LFP power (1-100 Hz) over the entire recording?
 
 Broadband power of a channel = integral of its Welch PSD (2 s segments) over 1-100 Hz, i.e. the LFP variance
-in this band, expressed in dB re 1 uV^2. Two references:
-- monopolar: channels as recorded
-- bipolar: difference of adjacent kept channels (40 um apart), after correction of the ADC sampling shift
+in this band, in dB. Two references:
+- bipolar (headline): voltage gradient between adjacent kept channels, i.e. their difference divided by the
+  40 um spacing (uV/mm, power in dB re 1 (uV/mm)^2), after correction of the ADC sampling shift
   (step fitted per dataset, see q02_lfp_power.py). Removes the signal common to neighbouring channels (volume
   conducted / reference), keeps the local component.
+- monopolar: channels as recorded (dB re 1 uV^2)
 
 Three choices of samples:
 - channels: one value per channel over the whole recording (for comparison only, channels of a recording are
   not independent)
 - snippets: 5 snippets of 100 s evenly spread over each recording, the channels of a snippet are collapsed
-  either by geometric mean (mean in dB) or arithmetic mean (mean in uV^2, then dB)
+  either by geometric mean (mean in dB) or arithmetic mean (mean in power units, then dB)
 
 Statistics on dB values, linear mixed model with a random intercept per mouse and a variance component per
 recording (mouse x area). Pairwise contrasts as dB differences, p values from the mixed model, Cohen's d.
@@ -33,14 +34,16 @@ from con2phys.stats import cohen_d
 
 BAND = (1, 100)  # Hz
 N_SNIPPETS, SNIPPET_S = 5, 100
-REFERENCES = ("monopolar", "bipolar")
+REFERENCES = ("bipolar", "monopolar")
+PITCH_MM = 0.04  # spacing of adjacent kept channels
+UNITS = {"bipolar": "(uV/mm)$^2$", "monopolar": "uV$^2$"}
 SAMPLES = ("channels", "snippets geometric", "snippets arithmetic")
 config = load_config()
 set_style()
 
 
 def band_power(x: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Per channel Welch PSD and power over ``BAND`` (uV^2) of an ``(n_channels, n_samples)`` LFP."""
+    """Per channel Welch PSD and power over ``BAND`` (input unit^2) of an ``(n_channels, n_samples)`` LFP."""
     freqs, psd = power_spectrum(x, config.fs_lfp, reduce=None)
     ib = (freqs >= BAND[0]) & (freqs <= BAND[1])
     return freqs, psd, np.trapezoid(psd[:, ib], freqs[ib], axis=1)
@@ -54,8 +57,8 @@ for mouse in config.mouse_ids:
         delays = channel_delays(lfp, config.fs_lfp)
         cycle = adc_cycle(delays)
         data = {
+            "bipolar": np.diff(adc_correct(lfp, cycle, adc_step(delays, cycle)), axis=0) / PITCH_MM,  # uV/mm
             "monopolar": lfp,
-            "bipolar": np.diff(adc_correct(lfp, cycle, adc_step(delays, cycle)), axis=0),
         }
         ns = int(SNIPPET_S * config.fs_lfp)
         starts = np.linspace(0, lfp.shape[1] - ns, N_SNIPPETS).astype(int)
@@ -113,7 +116,7 @@ for ax, ref in zip(axes, REFERENCES, strict=True):
         ax.loglog(freqs[1:], psd[:, 1:].T, color=AREA_COLORS[area], lw=0.3, alpha=0.4)
         ax.loglog(freqs[1:], np.median(psd[:, 1:], axis=0), color=AREA_COLORS[area], lw=1.5, label=area)
     ax.axvspan(*BAND, color="0.9", zorder=-1)
-    ax.set(ylim=(1e-4, None), title=ref, xlabel="Frequency (Hz)", ylabel="PSD (uV$^2$/Hz)")
+    ax.set(ylim=(1e-4, None), title=ref, xlabel="Frequency (Hz)", ylabel=f"PSD ({UNITS[ref]}/Hz)")
 axes[0].legend(title="Brain area")
 save_figure(fig, "q02_psd")
 
@@ -135,6 +138,6 @@ for row, ref in zip(axes, REFERENCES, strict=True):
         ax.set(
             title=f"{ref}, {kind}",
             xlabel="Brain area",
-            ylabel=f"{BAND[0]}-{BAND[1]} Hz power (dB re 1 uV$^2$)",
+            ylabel=f"{BAND[0]}-{BAND[1]} Hz power (dB re 1 {UNITS[ref]})",
         )
 save_figure(fig, "q02_band_power")
