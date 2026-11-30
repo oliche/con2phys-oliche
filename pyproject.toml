@@ -28,6 +28,7 @@ dependencies = [
 dev = [
     "addcopyfighandler>=3.2.4",
     "notebook>=7.6.5",
+    "pymupdf>=2.2",
     "pyqt6>=6.12.1",
     "ruff>=0.17.6",
 ]

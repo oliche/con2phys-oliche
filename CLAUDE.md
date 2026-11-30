@@ -11,7 +11,8 @@ Answers to the con2phys questionnaire (15 questions, 3 brain areas, 18 mice). Co
   - `lfp.py`: Welch PSD; ADC shift correction `channel_delays` (adjacent-channel phase regression, 10-80 Hz) -> `adc_cycle` -> `adc_step` (fitted step) -> `adc_correct` (`ibldsp.fourier.fshift`)
   - `plotting.py`: `set_style()` (ibl-style `figure_style`), `figsize_mm()`, `save_figure()` (png + pdf to `report/figures`), `AREA_COLORS`
 - `scripts/qNN_<topic>.py`: one script per question, `# %%` cells, imports loaders from the package, prints stats and saves figures.
-- `report/`: Quarto website (plain `.md`, no code execution). `index.md` (dataset overview + summary table of answers), `questions/qNN.md` (answer, Mean/95% C.I./Units table, method, results with figures, caveats, ratings), `meta.md` (ratings). Render with `quarto render report`.
+- `scripts/fill_questionnaire.py`: fills the questionnaire PDF form from the `qNN.md` pages (answer, table, summary, ratings) -> `report/questionnaire_completed.pdf`.
+- `report/`: Quarto website (plain `.md`, no code execution). `index.md` (dataset overview + summary table of answers), `questions/qNN.md` (answer, Mean/95% C.I./Units table, summary (free-text answer of the form), method, results with figures, caveats, ratings), `meta.md` (ratings). Render with `quarto render report`.
 - Questionnaire: `/Volumes/Extreme SSD/con2phys/docs/questionnaire.pdf`.
 - GitHub: `oliche/con2phys-oliche` (private). Commit png figures only; pdfs are gitignored.
 
