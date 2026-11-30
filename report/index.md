@@ -45,7 +45,7 @@ _Shared approaches, inclusion criteria and statistical conventions used across q
 | [Q8. Theta phase locking](questions/q08.md) | | |
 | [Q9. E/I ratio](questions/q09.md) | ✅ Not enough data / no differences | |
 | [Q10. Intrinsic timescale](questions/q10.md) | ✅ Brain area 3 | |
-| [Q11. Variable A information](questions/q11.md) | | |
+| [Q11. Variable A information](questions/q11.md) | ✅ Brain area 3 | |
 | [Q12. Variable C decoding](questions/q12.md) | | |
 | [Q13. Dimensionality](questions/q13.md) | | |
 | [Q14. Modularity](questions/q14.md) | | |
