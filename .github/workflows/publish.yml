@@ -1,0 +1,34 @@
+# Render the Quarto report (plain markdown, no code execution) and publish it to GitHub Pages
+name: Publish report
+
+on:
+  push:
+    branches: [main]
+    paths: ["report/**", ".github/workflows/publish.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - run: quarto render report
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: report/_site
+      - id: deployment
+        uses: actions/deploy-pages@v4
