@@ -16,6 +16,7 @@ dependencies = [
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
     "seaborn>=0.13.2",
+    "spectral-connectivity>=2.0.1",
     "spikeinterface>=0.106.0",
     "statsmodels>=0.15.0",
     "viewephys>=1.4.0",

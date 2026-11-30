@@ -45,7 +45,8 @@ def mixed_model_levels(
     Returns
     -------
     means : pd.DataFrame
-        Indexed by level, columns ``n``, ``mean``, ``ci_low``, ``ci_high`` (95% C.I.).
+        Indexed by level, columns ``n``, ``mean``, ``ci_low``, ``ci_high`` (95% C.I.) and ``p`` (Wald test of
+        the mean against 0).
     contrasts : pd.DataFrame
         Indexed by ``"a - b"``, columns ``diff``, ``p`` (Wald test) and ``cohen_d``.
     """
@@ -58,7 +59,8 @@ def mixed_model_levels(
     x = {a: df.loc[df[level] == a, value] for a in levels}
     means = pd.DataFrame(
         {"n": [len(x[a]) for a in levels], "mean": fit.params.iloc[: len(levels)].to_numpy(),
-         "ci_low": ci.iloc[: len(levels), 0].to_numpy(), "ci_high": ci.iloc[: len(levels), 1].to_numpy()},
+         "ci_low": ci.iloc[: len(levels), 0].to_numpy(), "ci_high": ci.iloc[: len(levels), 1].to_numpy(),
+         "p": fit.pvalues.iloc[: len(levels)].to_numpy()},
         index=pd.Index(levels, name=level),
     )  # fmt: skip
     contrasts = {}

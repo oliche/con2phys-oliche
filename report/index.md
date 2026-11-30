@@ -40,7 +40,7 @@ _Shared approaches, inclusion criteria and statistical conventions used across q
 | [Q3. Ripple density](questions/q03.md) | ✅ Brain area 3 | |
 | [Q4. Pairwise spike interactions](questions/q04.md) | ✅ Brain area 3 | |
 | [Q5. Undirected connectivity](questions/q05.md) | ✅ Not enough data / no differences (BPR LFP: 1 ⇔ 3; spikes, monopolar coherence: 1 ⇔ 2) | |
-| [Q6. Directed connectivity](questions/q06.md) | | |
+| [Q6. Directed connectivity](questions/q06.md) | ✅ Not enough data / no differences (sign consistent: 1 → 2 → 3, 1 → 3; strong only on monopolar LFP) | |
 | [Q7. Fast-spiking interneurons](questions/q07.md) | ✅ Brain area 3 | |
 | [Q8. Theta phase locking](questions/q08.md) | | |
 | [Q9. E/I ratio](questions/q09.md) | ✅ Not enough data / no differences | |

@@ -489,6 +489,7 @@ dependencies = [
     { name = "scikit-learn" },
     { name = "scipy" },
     { name = "seaborn" },
+    { name = "spectral-connectivity" },
     { name = "spikeinterface" },
     { name = "statsmodels" },
     { name = "viewephys" },
@@ -515,6 +516,7 @@ requires-dist = [
     { name = "scikit-learn", specifier = ">=1.9.1" },
     { name = "scipy", specifier = ">=1.18.1" },
     { name = "seaborn", specifier = ">=0.13.2" },
+    { name = "spectral-connectivity", specifier = ">=2.0.1" },
     { name = "spikeinterface", specifier = ">=0.106.0" },
     { name = "statsmodels", specifier = ">=0.15.0" },
     { name = "viewephys", specifier = ">=1.4.0" },
@@ -3687,6 +3689,21 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/0d/be/ccc3ba974a2518d93b4819dac4bb99dc13e72b63a525bddabbe2b18bf852/sparse-0.19.3.tar.gz", hash = "sha256:789516f55278b15d27c502e3f16b0d2d35a541af58567c34be54f00c48207288", size = 825167, upload-time = "2026-10-26T08:20:10.639Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/8d/0c/3ec83a66b901fe692e9e335bf20ab95b24c1f63e633398742e885f156573/sparse-0.19.3-py2.py3-none-any.whl", hash = "sha256:0159d6c8c6c99a63ea6ce441044d472b3f1215f89af0e4ed4c6428d5fb17bebb", size = 166315, upload-time = "2026-10-26T08:20:08.965Z" },
+]
+
+[[package]]
+name = "spectral-connectivity"
+version = "2.0.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "scipy" },
+    { name = "xarray" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/5f/d0/58e852edd27b040304c6eb1c5c72201235fd046be4398b1bfb2763427ac6/spectral_connectivity-2.0.1.tar.gz", hash = "sha256:1cf62cab9cfd2abd004be176b0c30695dc885e675d8c126f6421172550281046", size = 5437596, upload-time = "2026-05-12T16:50:10.658Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c4/8a/d80bbd50228ffd2ba326dd221baf3d9e112aa719f5bbfacbe74ff1036798/spectral_connectivity-2.0.1-py3-none-any.whl", hash = "sha256:c2a278227fb69c8eda5460939aa3dd27e4b19c11f64225e32e0d4c4086c35213", size = 71720, upload-time = "2026-05-12T16:50:09.412Z" },
 ]
 
 [[package]]
