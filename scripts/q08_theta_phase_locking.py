@@ -115,8 +115,12 @@ for (ref, area), g in rec.groupby(["reference", "brain_area"]):
 # unit level: does the area effect survive the theta prominence of the recording as a covariate?
 units_prom = df[df["hardware"]].merge(psd.drop(columns="psd"), on=["mouse_id", "brain_area", "reference"])
 for ref, d in units_prom.groupby("reference"):
-    m = smf.mixedlm("ppc ~ C(brain_area) + prominence", d, groups=d["mouse_id"]).fit()
-    print(f"\n{ref}: ppc ~ area + prominence, random intercept per mouse\n{m.summary().tables[1]}")
+    m = smf.mixedlm(
+        "ppc ~ C(brain_area) + prominence", d, groups=d["mouse_id"], re_formula="1",
+        vc_formula={"recording": "0 + C(brain_area)"},
+    ).fit()  # fmt: skip
+    print(f"\n{ref}: ppc ~ area + prominence, random intercept per mouse, variance component per recording")
+    print(m.summary().tables[1])
 
 # %% figure: mean PPC per recording vs theta prominence
 fig, axes = plt.subplots(1, 3, figsize=figsize_mm(180, 60), layout="constrained")
@@ -201,7 +205,7 @@ dppc = w[("ppc", True)] - w[("ppc", False)]
 print("\nhardware correction (corrected - raw):")
 print(pd.DataFrame({"dppc": dppc, "dphase_deg": dphase}).groupby("reference").describe().T.to_string())
 
-# %% figure: mean PPC per area and condition, hardware effect, fraction of locked units, preferred phases
+# %% figure: mean PPC per area and condition, hardware effect, PPC distributions vs shuffles, preferred phases
 fig, axes = plt.subplots(2, 2, figsize=figsize_mm(180, 120), layout="constrained")
 axes = axes.ravel()
 ax = axes[0]
@@ -230,13 +234,18 @@ ax.set(xlabel="Preferred phase shift,\nHW corrected (filters only) - raw (deg)",
 ax.legend(frameon=False, fontsize="x-small")
 
 ax = axes[2]
-locked = shuffle.groupby(["reference", "brain_area"])["p"].apply(lambda p: np.mean(p < 0.05))
-for k, ref in enumerate(("monopolar", "BPR")):
-    ax.bar(np.array(BRAIN_AREAS) + (k - 0.5) * 0.4, locked[ref], width=0.4, label=ref,
-           color=[AREA_COLORS[a] for a in BRAIN_AREAS], alpha=0.5 if ref == "monopolar" else 1)  # fmt: skip
-ax.axhline(0.05, color="k", lw=0.5, ls="--")  # chance
-ax.set(xticks=BRAIN_AREAS, xticklabels=[f"Area {a}" for a in BRAIN_AREAS],
-       ylabel="Locked units (shuffle p < 0.05)\nlight: monopolar, dark: BPR")  # fmt: skip
+for (ref, area), g in shuffle.groupby(["reference", "brain_area"]):
+    ls = "--" if ref == "monopolar" else "-"
+    for x, kw in ((g["ppc"], dict(lw=1)), (np.concatenate(g["null"].to_list()), dict(lw=0.5, alpha=0.5))):
+        x = np.sort(x)
+        ax.plot(x, np.arange(1, x.size + 1) / x.size, ls=ls, color=AREA_COLORS[area], **kw)
+for ref, ls in (("monopolar", "--"), ("BPR", "-")):  # legend entries
+    ax.plot([], [], ls=ls, color="k", label=ref)
+ax.plot([], [], color="k", lw=0.5, alpha=0.5, label="shuffles")
+ax.axvline(0, color="k", lw=0.5)
+ax.set_xscale("symlog", linthresh=1e-4)
+ax.set(xlim=(-1e-3, 0.5), xlabel="Theta PPC per unit (HW corr.)", ylabel="Cumulative fraction")
+ax.legend(frameon=False, fontsize="x-small")
 
 ax = axes[3]
 bins = np.linspace(-180, 180, 37)

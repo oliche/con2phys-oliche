@@ -138,17 +138,17 @@ All units were included. Spike width (trough to peak) was measured on each unit'
 
 Options: Brain area 1 | Brain area 2 | Brain area 3 | Not enough data / no differences
 
-**Answer:** TBD
+**Answer:** Brain area 3
 
 | Brain Area | Mean | 95% C.I. | Units |
 |---|---|---|---|
-| Area 1 | | | |
-| Area 2 | | | |
-| Area 3 | | | |
+| Area 1 | 0.0002 | [-0.007, 0.008] | PPC (pairwise phase consistency) |
+| Area 2 | 0.003 | [-0.005, 0.011] | PPC (pairwise phase consistency) |
+| Area 3 | 0.049 | [0.041, 0.057] | PPC (pairwise phase consistency) |
 
 **Explanation:**
 
-TBD
+All 1449 units, whole recordings. The theta phase (4–10 Hz band-pass, Hilbert transform) was taken from the bipolar LFP of the unit's own area (difference of adjacent channels, after correcting a sampling delay between channels), so that the LFP is local, and corrected for the phase shift of the Neuropixels hardware filters and delay. Locking strength is the pairwise phase consistency between spikes from different 10 s epochs, which is not biased by spike count or bursts, taken as the median over the area's channels; areas were compared with a linear mixed model (random effects for mouse and recording). Area 3 is 15 to 200 times more strongly locked than areas 1 and 2 (d = 1.1 to 1.3); the raw LFP and the uncorrected phases give the same ranking. Shuffling spike times shows weak but real locking in areas 1 and 2. On the raw LFP, areas 1 and 2 carry as much theta as area 3, likely conducted from it, yet their spikes barely lock to it, so the difference is not due to theta amplitude.
 
 ## Q9
 
@@ -289,7 +289,7 @@ Ratings from 1 (low) to 10 (high).
 | Q5 | 6 | 4 | 3 |
 | Q6 | 5 | 3 | 2 |
 | Q7 | 7 | 6 | 7 |
-| Q8 | | | |
+| Q8 | 8 | 6 | 8 |
 | Q9 | 6 | 4 | 2 |
 | Q10 | 7 | 5 | 4 |
 | Q11 | 4 | 8 | 4 |
