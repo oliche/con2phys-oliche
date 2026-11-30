@@ -228,17 +228,17 @@ Variable C is the choice (left or right); the 29 no-response trials were exclude
 
 Options: Brain area 1 | Brain area 2 | Brain area 3 | Not enough data / no differences
 
-**Answer:** TBD
+**Answer:** Not enough data / no differences
 
 | Brain Area | Mean | 95% C.I. | Units |
 |---|---|---|---|
-| Area 1 | | | |
-| Area 2 | | | |
-| Area 3 | | | |
+| Area 1 | 2.41 | [2.15, 2.66] | dimensions (shared participation ratio) |
+| Area 2 | 2.49 | [2.21, 2.78] | dimensions (shared participation ratio) |
+| Area 3 | 2.77 | [2.49, 3.06] | dimensions (shared participation ratio) |
 
 **Explanation:**
 
-TBD
+Spike counts in 50 ms bins from stimulus to outcome of all valid trials (capped at 1 s after the stimulus), for all units with at least 10 spikes in these bins (1434 of 1449). As dimensionality grows with the number of neurons, each recording (mouse x area) was subsampled to 10 units (repeated random draws; 6 and 16 units as checks). Plain PCA is dominated by independent spiking noise (participation ratio close to the number of units), so we measured the dimensionality of the shared activity: factor analysis with the number of factors chosen on held-out trials (table: participation ratio of the shared covariance), and a cross-validated PCA that splits units and trials so that noise cancels. Areas were compared with a linear mixed model (random intercept per mouse). The shared activity spans about 2 to 3 dimensions in all areas. Factor analysis ranks area 3 slightly higher (p = 0.04 vs area 1 only), but area 3 also has the most shared variance (27% vs 11% in area 1), which makes weak factors easier to detect, and the cross-validated PCA shows no difference (p > 0.18). Areas differ in how much activity is shared, not in its dimensionality.
 
 ## Q14
 

@@ -42,6 +42,6 @@ _Shared approaches, inclusion criteria and statistical conventions used across q
 | [Q10. Intrinsic timescale](questions/q10.md) | ✅ Brain area 3 | |
 | [Q11. Variable A information](questions/q11.md) | ✅ Brain area 3 | |
 | [Q12. Variable C decoding](questions/q12.md) | ✅ Stim start ⇒ Outcome | |
-| [Q13. Dimensionality](questions/q13.md) | | |
+| [Q13. Dimensionality](questions/q13.md) | ✅ No differences | |
 | [Q14. Modularity](questions/q14.md) | | |
 | [Q15. Signal complexity](questions/q15.md) | | |
