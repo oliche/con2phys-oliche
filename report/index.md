@@ -38,7 +38,7 @@ _Shared approaches, inclusion criteria and statistical conventions used across q
 | [Q1. Lowest firing rate](questions/q01.md) | ✅ Brain area 2 | |
 | [Q2. Broadband LFP power](questions/q02.md) | ✅ Brain area 3 | |
 | [Q3. Ripple density](questions/q03.md) | ✅ Brain area 3 | |
-| [Q4. Pairwise spike interactions](questions/q04.md) | ✅ Brain area 3 | |
+| [Q4. Pairwise spike interactions](questions/q04.md) | ✅ Not enough data / no differences (area 1 weakest; 2 ≈ 3 at 100 ms, 3 strongest at 3 ms) | |
 | [Q5. Undirected connectivity](questions/q05.md) | ✅ Not enough data / no differences (BPR LFP: 1 ⇔ 3; spikes, monopolar coherence: 1 ⇔ 2) | |
 | [Q6. Directed connectivity](questions/q06.md) | ✅ Not enough data / no differences (sign consistent: 1 → 2 → 3, 1 → 3; strong only on monopolar LFP) | |
 | [Q7. Fast-spiking interneurons](questions/q07.md) | ✅ Brain area 3 | |

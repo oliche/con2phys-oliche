@@ -66,17 +66,17 @@ All recordings and channels over the whole session. A high-frequency noise compo
 
 Options: Brain area 1 | Brain area 2 | Brain area 3 | Not enough data / no differences
 
-**Answer:** TBD
+**Answer:** Not enough data / no differences
 
 | Brain Area | Mean | 95% C.I. | Units |
 |---|---|---|---|
-| Area 1 | | | |
-| Area 2 | | | |
-| Area 3 | | | |
+| Area 1 | 1.04 | [1.01, 1.07] | ratio (observed / expected coincidences) |
+| Area 2 | 1.12 | [1.08, 1.15] | ratio (observed / expected coincidences) |
+| Area 3 | 1.13 | [1.10, 1.17] | ratio (observed / expected coincidences) |
 
 **Explanation:**
 
-TBD
+Cross-correlograms of all pairs of units recorded in the same area and mouse (25,000 pairs). Interaction strength of a pair = number of spike pairs within 100 ms of each other (zero lag included, so shared input counts) divided by the count expected from the correlogram flanks at 500 to 1000 ms, which controls for firing rates and for slow co-modulation such as brain state. Log ratios were compared with a linear mixed model (random intercept per mouse and per recording). Area 3 has the highest value, is the most consistent across mice and exceeds area 1 in 17 of 18 mice (p = 5e-5, d = 0.8); areas 2 and 3 do not differ significantly across mice (p = 0.43, d = 0.4). At a 3 ms timescale (fast synchrony) area 3 stands out clearly from both other areas (p < 1e-6). So not significant at 100ms timescale.
 
 ## Q5
 
@@ -285,7 +285,7 @@ Ratings from 1 (low) to 10 (high).
 | Q1 | 10 | 7 | 10 |
 | Q2 | 9 | 9 | 8 |
 | Q3 | 9 | 7 | 3 |
-| Q4 | | | |
+| Q4 | 6 | 5 | 6 |
 | Q5 | 6 | 4 | 3 |
 | Q6 | 5 | 3 | 2 |
 | Q7 | 7 | 6 | 7 |
