@@ -6,8 +6,8 @@ edge-corrected Poisson expectation (1 = no temporal correlation). Intrinsic time
 of an exponential fitted to the ACG from its peak (<= 100 ms) onwards. The same is computed over the whole
 recording for comparison.
 
-Statistics on log10(tau): linear mixed model with a random intercept per mouse, geometric means with 95% C.I.,
-pairwise p values and Cohen's d.
+Statistics on log10(tau): linear mixed model, random intercept per mouse and mouse x area variance component;
+geometric means with 95% C.I., pairwise p values and Cohen's d.
 """
 
 # %%
@@ -62,7 +62,10 @@ df["log_tau"] = np.log10(df["tau"])
 # %% statistics per condition: mixed model on log10(tau)
 for condition in CONDITIONS:
     d = df[(df["condition"] == condition) & df["included"]]
-    fit = smf.mixedlm("log_tau ~ 0 + C(brain_area)", d, groups=d["mouse_id"]).fit()
+    fit = smf.mixedlm(
+        "log_tau ~ 0 + C(brain_area)", d, groups=d["mouse_id"], re_formula="1",
+        vc_formula={"recording": "0 + C(brain_area)"},
+    ).fit()  # fmt: skip
     ci = fit.conf_int()
     names = [f"C(brain_area)[{a}]" for a in BRAIN_AREAS]
     summary = pd.DataFrame({

@@ -6,7 +6,8 @@ Two firing rate estimates per unit:
   All spikes fall in present bins by definition, so this is firing_rate / presence_ratio.
 
 Statistics on log10 firing rates (approximately log-normal), with a linear mixed model including a
-random intercept per mouse (units nested in mice). Means are back-transformed (geometric means, Hz).
+random intercept per mouse and a mouse x area variance component. Means are back-transformed
+(geometric means, Hz).
 """
 
 # %%
@@ -49,7 +50,10 @@ save_figure(fig, "q01_firing_rates")
 AREAS = (1, 2, 3)
 means, pvals, dvals, log2_ratios = [], {}, {}, {}
 for estimate, d in df.groupby("estimate"):
-    fit = smf.mixedlm("log_rate ~ 0 + C(brain_area)", d, groups=d["mouse_id"]).fit()
+    fit = smf.mixedlm(
+        "log_rate ~ 0 + C(brain_area)", d, groups=d["mouse_id"], re_formula="1",
+        vc_formula={"recording": "0 + C(brain_area)"},
+    ).fit()  # fmt: skip
     ci = fit.conf_int()
     x = {a: d.loc[d["brain_area"] == a, "log_rate"] for a in AREAS}
     p, dz, log2_ratio = (pd.DataFrame(np.nan, index=AREAS, columns=AREAS) for _ in range(3))
