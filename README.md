@@ -9,8 +9,7 @@
 uv sync
 ```
 
-Edit `config.yaml` to point `data_path` to the dataset folder (one sub-folder per mouse, `1` to `18`).
-Alternatively, set the `CON2PHYS_CONFIG` environment variable to the path of another config file.
+Edit `config.yaml` to point `data_path` to the dataset folder (one sub-folder per mouse, `1` to `18`). Alternatively, set the `CON2PHYS_CONFIG` environment variable to the path of another config file.
 
 ## Layout
 

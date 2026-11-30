@@ -2,18 +2,14 @@
 title: "con2phys analysis"
 ---
 
-Analysis notes and answers to the [con2phys](https://mchini.github.io/con2phys/index.html) questionnaire.
-Code is in the `con2phys` package (`src/`), and each question has a script in `scripts/` that writes its
-figures to `report/figures`.
+Analysis notes and answers to the [con2phys](https://mchini.github.io/con2phys/index.html) questionnaire. Code is in the `con2phys` package (`src/`), and each question has a script in `scripts/` that writes its figures to `report/figures`.
 
 ## Dataset
 
-- 18 mice, one recording per mouse (55–101 min, median ~71 min, ~22 h in total), with the 3 brain
-  areas recorded simultaneously in every mouse.
+- 18 mice, one recording per mouse (55–101 min, median ~71 min, ~22 h in total), with the 3 brain areas recorded simultaneously in every mouse.
 - 54 LFP datasets (18 mice × 3 areas), `n_channels × n_samples` at 500 Hz, spanning the spike recording.
 - 1449 units and 44.3 M spikes; every unit has an area label and spikes.
-- 10373 trials (408–994 per mouse), with variables A, B, C and event times
-  (`trial_start`, `stim_start`, `outcome`, `trial_end`).
+- 10373 trials (408–994 per mouse), with variables A, B, C and event times (`trial_start`, `stim_start`, `outcome`, `trial_end`).
 
 | Area | Units | Units/mouse (min–max) | LFP channels | LFP ch/mouse (min–max) |
 |---|---|---|---|---|
@@ -21,8 +17,7 @@ figures to `report/figures`.
 | 2 | 478 | 5–57 | 593 | 15–50 |
 | 3 | 322 | 7–49 | 816 | 37–55 |
 
-![Dataset overview: unit counts per area, firing-rate distributions across all units, and median LFP
-power spectrum per area for mouse 1 (`scripts/q00_dataset_summary.py`).](figures/q00_dataset_summary.png)
+![Dataset overview: unit counts per area, firing-rate distributions across all units, and median LFP power spectrum per area for mouse 1 (`scripts/q00_dataset_summary.py`).](figures/q00_dataset_summary.png)
 
 ## General analysis
 
