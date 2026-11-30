@@ -264,17 +264,17 @@ One functional network per recording (mouse x area) over the whole recording: no
 
 Options: Brain area 1 | Brain area 2 | Brain area 3 | Not enough data / no differences
 
-**Answer:** TBD
+**Answer:** Brain area 1
 
 | Brain Area | Mean | 95% C.I. | Units |
 |---|---|---|---|
-| Area 1 | | | |
-| Area 2 | | | |
-| Area 3 | | | |
+| Area 1 | 0.63 | [0.39, 0.88] | SD units (LFP and spike complexity, centred within mouse) |
+| Area 2 | 0.27 | [0.01, 0.50] | SD units (LFP and spike complexity, centred within mouse) |
+| Area 3 | -0.90 | [-1.11, -0.70] | SD units (LFP and spike complexity, centred within mouse) |
 
 **Explanation:**
 
-TBD
+The first 1.2 s after the stimulus of every valid trial was used (about 1% of trials are shorter and were excluded), so that all signals have the same length; all channels and the 1427 units with at least 50 spikes in these windows. Complexity is the Lempel-Ziv complexity (number of distinct patterns in a binarised signal, Casali et al. 2013, Schartner et al. 2015) divided by that of shuffled copies (1 for a random sequence, lower for a structured one). The LFP was binarised at the mean of its amplitude envelope, on the bipolar signal (difference of adjacent channels, after correcting a sampling delay between channels) so that it is local; spike trains were binned at 10 ms (spike or no spike) and adjusted for firing rate, which increases complexity. The two signals were combined into one value per recording (mouse x area), centred within mouse and scaled to standard deviation units (table), and tested by permuting the area labels within each mouse, jointly for both signals: p = 0.0001 (resolution limit) for any difference, p = 0.0002 for area 1 above the others. Area 1 is the most complex on the bipolar LFP in all 18 mice, and on spikes weakly (above area 3, p = 0.009, not different from area 2).
 
 # Section 2: Meta-information on the answers you provided
 
@@ -294,6 +294,6 @@ Ratings from 1 (low) to 10 (high).
 | Q10 | 7 | 5 | 4 |
 | Q11 | 4 | 8 | 4 |
 | Q12 | 7 | 7 | 7 |
-| Q13 | | | |
+| Q13 | 4 | 2 | 6 |
 | Q14 | 4 | 1 | 5 |
-| Q15 | | | |
+| Q15 | 7 | 3 | 5 |

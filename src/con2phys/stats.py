@@ -26,7 +26,12 @@ def cohen_d(x: np.ndarray, y: np.ndarray) -> float:
 
 
 def mixed_model_levels(
-    df: pd.DataFrame, value: str, level: str, group: str = "mouse_id", recording: bool = True
+    df: pd.DataFrame,
+    value: str,
+    level: str,
+    group: str = "mouse_id",
+    recording: bool = True,
+    covariates: list[str] | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Mean per level and pairwise contrasts from a linear mixed model.
 
@@ -45,17 +50,22 @@ def mixed_model_levels(
         Column of the grouping factor (mouse).
     recording : bool
         If False, omit the ``group`` x ``level`` variance component (one sample per recording).
+    covariates : list[str] | None
+        Columns added as fixed effects, centred on their mean so that the level means are adjusted to the mean
+        covariate values.
 
     Returns
     -------
     means : pd.DataFrame
         Indexed by level, columns ``n``, ``mean``, ``ci_low``, ``ci_high`` (95% C.I.) and ``p`` (Wald test of
-        the mean against 0).
+        the mean against 0). ``means.attrs["slopes"]``: covariate coefficients and p values.
     contrasts : pd.DataFrame
         Indexed by ``"a - b"``, columns ``diff``, ``p`` (Wald test) and ``cohen_d``.
     """
+    covariates = covariates or []
+    df = df.assign(**{c: df[c] - df[c].mean() for c in covariates})
     fit = smf.mixedlm(
-        f"{value} ~ 0 + C({level})", df, groups=df[group], re_formula="1",
+        " + ".join([f"{value} ~ 0 + C({level})", *covariates]), df, groups=df[group], re_formula="1",
         vc_formula={"recording": f"0 + C({level})"} if recording else None,
     ).fit()  # fmt: skip
     levels = sorted(df[level].unique())
@@ -67,6 +77,7 @@ def mixed_model_levels(
          "p": fit.pvalues.iloc[: len(levels)].to_numpy()},
         index=pd.Index(levels, name=level),
     )  # fmt: skip
+    means.attrs["slopes"] = pd.DataFrame({"coef": fit.params[covariates], "p": fit.pvalues[covariates]})
     contrasts = {}
     for i, a in enumerate(levels):
         for j, b in list(enumerate(levels))[i + 1 :]:

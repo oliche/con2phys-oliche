@@ -44,4 +44,4 @@ _Shared approaches, inclusion criteria and statistical conventions used across q
 | [Q12. Variable C decoding](questions/q12.md) | ✅ Stim start ⇒ Outcome | |
 | [Q13. Dimensionality](questions/q13.md) | ✅ No differences | |
 | [Q14. Modularity](questions/q14.md) | ✅ No differences | |
-| [Q15. Signal complexity](questions/q15.md) | | |
+| [Q15. Signal complexity](questions/q15.md) | ✅ Brain area 1 | |
