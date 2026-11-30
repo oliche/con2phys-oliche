@@ -23,7 +23,6 @@ from con2phys.acg import fit_timescale, log_acg
 from con2phys.plotting import AREA_COLORS, figsize_mm, save_figure, set_style
 from con2phys.stats import cohen_d
 
-DATE = "2026-11-29"
 WIN_S, N_LOG_BINS = 2.0, 64
 MIN_EPOCH_S, MIN_SPIKES = 10, 500  # shortest spontaneous epoch kept, min spikes per unit in the epochs
 CONDITIONS = ("spontaneous", "full")
@@ -122,4 +121,4 @@ lim = [1e-1, 1e4]
 ax.plot(lim, lim, color="k", lw=0.5, ls="--")
 ax.set(xscale="log", yscale="log", xlim=lim, ylim=lim, xlabel="Tau, full recording (ms)",
        ylabel="Tau, spontaneous (ms)", title=f"Spearman ρ = {rho.statistic:.2f} (n = {len(w)})")  # fmt: skip
-save_figure(fig, f"{DATE}_q10_timescale")
+save_figure(fig, "q10_timescale")

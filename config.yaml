@@ -2,6 +2,8 @@
 data_path: '/Volumes/Extreme SSD/con2phys/data'
 # Quarto report folder, relative to the project root (figures go to report/figures)
 report_path: 'report'
+# Cached intermediate tables (parquet), relative to the project root, gitignored
+cache_path: 'cache'
 n_mice: 18
 # LFP sampling rate (Hz)
 fs_lfp: 500

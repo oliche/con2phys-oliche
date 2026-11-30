@@ -21,6 +21,8 @@ class Config:
         Root dataset folder containing one sub-folder per mouse.
     report_path : Path
         Quarto report folder; figures are written to its ``figures`` sub-folder.
+    cache_path : Path
+        Folder of the cached intermediate tables (parquet), see :func:`con2phys.cache.cached`.
     n_mice : int
         Number of mice (sub-folders ``1`` to ``n_mice``).
     fs_lfp : float
@@ -33,6 +35,7 @@ class Config:
 
     data_path: Path
     report_path: Path
+    cache_path: Path
     n_mice: int = 18
     fs_lfp: float = 500.0
     fs_ap: float = 30000.0
@@ -67,6 +70,7 @@ def load_config(path: str | Path | None = None) -> Config:
     with path.open() as f:
         cfg = yaml.safe_load(f)
     data_path = Path(cfg.pop("data_path"))
-    # relative report path is resolved against the project root
+    # relative report and cache paths are resolved against the project root
     report_path = PROJECT_ROOT.joinpath(cfg.pop("report_path", "report"))
-    return Config(data_path=data_path, report_path=report_path, **cfg)
+    cache_path = PROJECT_ROOT.joinpath(cfg.pop("cache_path", "cache"))
+    return Config(data_path=data_path, report_path=report_path, cache_path=cache_path, **cfg)

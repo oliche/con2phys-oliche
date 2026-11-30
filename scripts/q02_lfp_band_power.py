@@ -31,7 +31,6 @@ from con2phys.lfp import adc_correct, adc_cycle, adc_step, channel_delays, power
 from con2phys.plotting import AREA_COLORS, figsize_mm, save_figure, set_style
 from con2phys.stats import cohen_d
 
-DATE = "2026-11-29"
 BAND = (1, 100)  # Hz
 N_SNIPPETS, SNIPPET_S = 5, 100
 REFERENCES = ("monopolar", "bipolar")
@@ -116,7 +115,7 @@ for ax, ref in zip(axes, REFERENCES, strict=True):
     ax.axvspan(*BAND, color="0.9", zorder=-1)
     ax.set(ylim=(1e-4, None), title=ref, xlabel="Frequency (Hz)", ylabel="PSD (uV$^2$/Hz)")
 axes[0].legend(title="Brain area")
-save_figure(fig, f"{DATE}_q02_psd")
+save_figure(fig, "q02_psd")
 
 # %% figure: band power samples per area, with the mixed model mean and 95% C.I.
 fig, axes = plt.subplots(2, 3, figsize=figsize_mm(180, 110), sharey="row", layout="constrained")
@@ -138,4 +137,4 @@ for row, ref in zip(axes, REFERENCES, strict=True):
             xlabel="Brain area",
             ylabel=f"{BAND[0]}-{BAND[1]} Hz power (dB re 1 uV$^2$)",
         )
-save_figure(fig, f"{DATE}_q02_band_power")
+save_figure(fig, "q02_band_power")

@@ -22,7 +22,7 @@ figures to `report/figures`.
 | 3 | 322 | 7–49 | 816 | 37–55 |
 
 ![Dataset overview: unit counts per area, firing-rate distributions across all units, and median LFP
-power spectrum per area for mouse 1 (`scripts/q00_dataset_summary.py`).](figures/2026-11-29_q00_dataset_summary.png)
+power spectrum per area for mouse 1 (`scripts/q00_dataset_summary.py`).](figures/q00_dataset_summary.png)
 
 ## General analysis
 
@@ -39,7 +39,7 @@ _Shared approaches, inclusion criteria and statistical conventions used across q
 | [Q2. Broadband LFP power](questions/q02.md) | ✅ Brain area 3 | |
 | [Q3. Ripple density](questions/q03.md) | ✅ Brain area 3 | |
 | [Q4. Pairwise spike interactions](questions/q04.md) | ✅ Brain area 3 | |
-| [Q5. Undirected connectivity](questions/q05.md) | | |
+| [Q5. Undirected connectivity](questions/q05.md) | ✅ Not enough data / no differences (BPR LFP: 1 ⇔ 3; spikes, monopolar coherence: 1 ⇔ 2) | |
 | [Q6. Directed connectivity](questions/q06.md) | | |
 | [Q7. Fast-spiking interneurons](questions/q07.md) | ✅ Brain area 3 | |
 | [Q8. Theta phase locking](questions/q08.md) | | |

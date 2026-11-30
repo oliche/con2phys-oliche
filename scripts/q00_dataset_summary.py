@@ -11,7 +11,6 @@ from con2phys import load_all_trials, load_all_units, load_config, load_lfp
 from con2phys.lfp import power_spectrum
 from con2phys.plotting import AREA_COLORS, figsize_mm, save_figure, set_style
 
-DATE = "2026-11-29"
 config = load_config()
 set_style()
 
@@ -33,4 +32,4 @@ for area, color in AREA_COLORS.items():
 axes[2].set(xlabel="Frequency (Hz)", ylabel="Power", title="Mouse 1 median LFP PSD")
 axes[2].legend(frameon=False)
 sns.despine()
-save_figure(fig, f"{DATE}_q00_dataset_summary")
+save_figure(fig, "q00_dataset_summary")

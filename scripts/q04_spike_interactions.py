@@ -23,7 +23,6 @@ from con2phys.ccg import correlograms, pair_interactions
 from con2phys.plotting import AREA_COLORS, figsize_mm, save_figure, set_style
 from con2phys.stats import cohen_d
 
-DATE = "2026-11-29"
 WINDOW_MS, FLANK_MS = 3, (10, 25)  # interaction half-width, baseline flanks (ms)
 BIN_MS, MIN_EXPECTED = 1, 10  # pairs with fewer expected coincidences in the window are excluded
 config = load_config()
@@ -75,4 +74,4 @@ axes[1].bar(BRAIN_AREAS, frac["excess"], color=colors)
 axes[1].bar(BRAIN_AREAS, -frac["deficit"], color=colors, alpha=0.5)
 axes[1].axhline(0, color="k", lw=0.5)
 axes[1].set(xticks=BRAIN_AREAS, xlabel="Brain area", ylabel="Fraction significant\n(excess > 0 > deficit)")
-save_figure(fig, f"{DATE}_q04_interactions")
+save_figure(fig, "q04_interactions")

@@ -17,7 +17,6 @@ from con2phys.io import BRAIN_AREAS, load_lfp
 from con2phys.lfp import ADC_PERIOD, adc_correct, adc_cycle, adc_step, channel_delays
 from con2phys.plotting import figsize_mm, save_figure, set_style
 
-DATE = "2026-11-29"
 config = load_config()
 set_style()
 MOUSE_ID = 1  # displayed recording
@@ -78,4 +77,4 @@ for i, (ax, (title, df, step)) in enumerate(zip(axes, groups, strict=True)):
     ax.set_title(f"{title}: step {step:.3f}", fontsize=7)
     ax.set_yscale("log")
 axes[0].set(xlabel="Adjacent-channel delay (samples)", ylabel="Channel pairs")
-save_figure(fig, f"{DATE}_q02_adc_step")
+save_figure(fig, "q02_adc_step")

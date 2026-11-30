@@ -21,7 +21,6 @@ from con2phys import load_all_units, load_config
 from con2phys.plotting import AREA_COLORS, figsize_mm, mirrored_cmap, save_figure, set_style
 from con2phys.stats import cohen_d
 
-DATE = "2026-11-29"
 ESTIMATES = {"firing_rate": "Whole recording", "firing_rate_present": "Present bins"}
 config = load_config()
 set_style()
@@ -44,7 +43,7 @@ for ax, estimate in zip(axes, ESTIMATES.values(), strict=True):
         log_scale=True, cut=0, inner="quart", linewidth=0.5, legend=False, ax=ax,
     )  # fmt: skip
     ax.set(title=estimate, xlabel="Brain area", ylabel="Firing rate (Hz)")
-save_figure(fig, f"{DATE}_q01_firing_rates")
+save_figure(fig, "q01_firing_rates")
 
 # %% per area geometric mean with 95% C.I., pairwise contrasts (p from the mixed model, Cohen's d)
 AREAS = (1, 2, 3)
@@ -97,4 +96,4 @@ for row, estimate in zip(axes, ESTIMATES.values(), strict=True):
     row[2].set(title=f"{estimate}: p value")
     for ax in row:
         ax.set(xlabel="Brain area", ylabel="Brain area")
-save_figure(fig, f"{DATE}_q01_pairwise_stats")
+save_figure(fig, "q01_pairwise_stats")

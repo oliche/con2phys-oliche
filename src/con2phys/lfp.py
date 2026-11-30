@@ -142,3 +142,84 @@ def adc_correct(lfp: np.ndarray, cycle: np.ndarray, step: float) -> np.ndarray:
         Realigned LFP, same shape as ``lfp``.
     """
     return fshift(np.asarray(lfp), -cycle * step, axis=-1)
+
+
+def bipolar(lfp: np.ndarray, fs: float) -> np.ndarray:
+    """Bipolar derivation (difference of adjacent channels) after correction of the ADC sampling shift.
+
+    The ADC step is fitted on the dataset itself, see :func:`channel_delays`, :func:`adc_cycle` and
+    :func:`adc_step`.
+
+    Parameters
+    ----------
+    lfp : np.ndarray
+        LFP traces, shape ``(n_channels, n_samples)``.
+    fs : float
+        Sampling rate in Hz.
+
+    Returns
+    -------
+    np.ndarray
+        Bipolar traces, shape ``(n_channels - 1, n_samples)``.
+    """
+    delays = channel_delays(lfp, fs)
+    cycle = adc_cycle(delays)
+    return np.diff(adc_correct(lfp, cycle, adc_step(delays, cycle)), axis=0)
+
+
+def epoch_spectra(lfp: np.ndarray, fs: float, n_epochs: int, ns: int) -> tuple[np.ndarray, np.ndarray]:
+    """Hanning-tapered Fourier transform of epochs evenly spread over the recording.
+
+    Parameters
+    ----------
+    lfp : np.ndarray
+        LFP traces, shape ``(n_channels, n_samples)``.
+    fs : float
+        Sampling rate in Hz.
+    n_epochs : int
+        Number of epochs.
+    ns : int
+        Epoch length in samples.
+
+    Returns
+    -------
+    freqs : np.ndarray
+        Frequencies in Hz, shape ``(n_freqs,)``.
+    x : np.ndarray
+        Fourier coefficients, shape ``(n_epochs, n_channels, n_freqs)``, complex64.
+    """
+    starts = np.linspace(0, lfp.shape[1] - ns, n_epochs).astype(int)
+    epochs = np.stack([lfp[:, s : s + ns] for s in starts])
+    epochs = epochs - epochs.mean(axis=-1, keepdims=True)
+    x = scipy.fft.rfft(epochs * np.hanning(ns), axis=-1).astype(np.complex64)
+    return scipy.fft.rfftfreq(ns, 1 / fs), x
+
+
+def coherence(xa: np.ndarray, xb: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Magnitude-squared coherence and weighted phase lag index between two sets of channels.
+
+    The weighted phase lag index (wPLI, Vinck et al. 2011) only uses the imaginary part of the
+    cross-spectrum: it is insensitive to zero-lag coupling (volume conduction, common reference).
+
+    Parameters
+    ----------
+    xa, xb : np.ndarray
+        Fourier coefficients from :func:`epoch_spectra`, shapes ``(n_epochs, n_a, n_freqs)`` and
+        ``(n_epochs, n_b, n_freqs)``.
+
+    Returns
+    -------
+    coh : np.ndarray
+        Coherence of every channel pair, shape ``(n_a, n_b, n_freqs)``.
+    wpli : np.ndarray
+        wPLI of every channel pair, shape ``(n_a, n_b, n_freqs)``.
+    """
+    paa, pbb = np.mean(np.abs(xa) ** 2, axis=0), np.mean(np.abs(xb) ** 2, axis=0)
+    coh = np.zeros((xa.shape[1], *pbb.shape))
+    wpli = np.zeros_like(coh)
+    for k in range(xa.shape[1]):
+        s = xa[:, k, np.newaxis, :] * np.conj(xb)  # (n_epochs, n_b, n_freqs)
+        coh[k] = np.abs(s.mean(axis=0)) ** 2 / (paa[k] * pbb)
+        with np.errstate(invalid="ignore"):  # 0 / 0 at DC and Nyquist, where the cross-spectrum is real
+            wpli[k] = np.abs(s.imag.mean(axis=0)) / np.abs(s.imag).mean(axis=0)
+    return coh, wpli

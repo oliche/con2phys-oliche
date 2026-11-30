@@ -24,7 +24,6 @@ from con2phys import BRAIN_AREAS, load_all_units, load_config
 from con2phys.plotting import AREA_COLORS, figsize_mm, save_figure, set_style
 from con2phys.waveforms import waveform_features
 
-DATE = "2026-11-29"
 FS_WIDTH_MS = 0.4  # putative fast-spiking units: spike width <= this threshold (Siegle et al. 2021)
 config = load_config()
 set_style()
@@ -86,7 +85,7 @@ for k, a in enumerate(BRAIN_AREAS):
                 color=AREA_COLORS[a], marker="o", ms=3, capsize=0, label=f"Area {a}")  # fmt: skip
 ax.set(xlabel="Largest spike width classified FS (ms)", ylabel="Fraction FS units (95% C.I.)", ylim=(0, None))
 ax.legend(frameon=False, fontsize="small")
-save_figure(fig, f"{DATE}_q07_sensitivity")
+save_figure(fig, "q07_sensitivity")
 
 # %% figure: spike width histograms (fraction of units, one bin per waveform sample) and width vs rate
 bins = (np.arange(0, units["spike_width_ms"].max() / dt + 2) - 0.5) * dt
@@ -104,4 +103,4 @@ for ax, a in zip(axes, BRAIN_AREAS, strict=True):
         axx.axvline(FS_WIDTH_MS + dt / 2, color="k", lw=0.5, ls="--")
 for ax in axes[-1]:
     ax.set(xlabel="Spike width, trough to peak (ms)", xlim=(0, 1.5))
-save_figure(fig, f"{DATE}_q07_spike_width")
+save_figure(fig, "q07_spike_width")

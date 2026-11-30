@@ -7,3 +7,4 @@ __pycache__/
 report/_site/
 report/.quarto/
 report/figures/*.pdf
+cache/

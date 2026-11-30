@@ -36,7 +36,6 @@ from con2phys.ccg import correlograms, hollowed_baseline, monosynaptic_connectio
 from con2phys.plotting import AREA_COLORS, figsize_mm, save_figure, set_style
 from con2phys.waveforms import waveform_features
 
-DATE = "2026-11-29"
 BIN_MS, HALF_WINDOW_MS = 0.5, 50  # CCG bin size and half-width (ms)
 LAG_MS = (1.5, 4)  # causal lag window of a monosynaptic effect (ms)
 ALPHA = 0.001  # family-wise error rate per ordered pair and sign of the effect
@@ -129,4 +128,4 @@ x = np.array(BRAIN_AREAS)
 yerr = [summary["frac"] - summary["ci_low"], summary["ci_high"] - summary["frac"]]
 axes[2].bar(x, summary["frac"], color=[AREA_COLORS[a] for a in BRAIN_AREAS], yerr=yerr)
 axes[2].set(xticks=x, xlabel="Brain area", ylabel="Fraction E connections (95% C.I.)", ylim=(0, 1))
-save_figure(fig, f"{DATE}_q09_connections")
+save_figure(fig, "q09_connections")

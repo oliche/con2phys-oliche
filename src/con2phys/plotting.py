@@ -63,7 +63,7 @@ def save_figure(fig: plt.Figure, name: str, folder: str | Path | None = None, **
     fig : plt.Figure
         Figure to save.
     name : str
-        File name without extension, e.g. ``"2026-11-29_q01_firing_rates"``.
+        File name without extension, e.g. ``"q01_firing_rates"``.
     folder : str | Path | None
         Output folder, defaults to ``report_path/figures`` from ``config.yaml``.
     **kwargs
