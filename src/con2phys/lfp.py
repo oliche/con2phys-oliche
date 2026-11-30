@@ -3,9 +3,11 @@
 import numpy as np
 import scipy.fft
 from ibldsp.fourier import fshift
-from scipy.signal import welch
+from scipy.signal import butter, sosfreqz, welch
 
 ADC_PERIOD = 12  # number of channels sampled sequentially by the same ADC
+NP1_LFP_FILTER = (0.5, 500)  # Hz, NP1 LFP band analog filters: first-order high-pass and low-pass corners
+NP1_LFP_DELAY = 572.4e-6  # s, average hardware delay of the NP1 LFP band (the LFP is late by this amount)
 
 
 def power_spectrum(
@@ -223,3 +225,74 @@ def coherence(xa: np.ndarray, xb: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         with np.errstate(invalid="ignore"):  # 0 / 0 at DC and Nyquist, where the cross-spectrum is real
             wpli[k] = np.abs(s.imag.mean(axis=0)) / np.abs(s.imag).mean(axis=0)
     return coh, wpli
+
+
+def np1_lfp_response(
+    freqs: np.ndarray,
+    hp: float = NP1_LFP_FILTER[0],
+    lp: float = NP1_LFP_FILTER[1],
+    delay: float = NP1_LFP_DELAY,
+) -> np.ndarray:
+    """Complex frequency response of the NP1 LFP band hardware.
+
+    Cascade of a first-order (RC) high-pass at ``hp`` (design 0.5 Hz, tolerance 0.1-1 Hz), a first-order
+    low-pass at ``lp`` and a pure delay. At theta the high-pass advances the phase by ``arctan(hp / f)``
+    (7 deg at 4 Hz) and the delay retards it by ``360 f delay`` (1.4 deg at 7 Hz).
+
+    Parameters
+    ----------
+    freqs : np.ndarray
+        Frequencies in Hz.
+    hp, lp : float
+        High-pass and low-pass corner frequencies in Hz.
+    delay : float
+        Delay of the LFP in s.
+
+    Returns
+    -------
+    np.ndarray
+        Complex response, same shape as ``freqs``.
+    """
+    jf = 1j * np.asarray(freqs)
+    return jf / (jf + hp) / (1 + jf / lp) * np.exp(-2j * np.pi * np.asarray(freqs) * delay)
+
+
+def band_phase(
+    lfp: np.ndarray, fs: float, band: tuple[float, float], hardware: bool = False, order: int = 3
+) -> np.ndarray:
+    """Instantaneous phase in a frequency band: angle of the analytic signal of the band-passed LFP.
+
+    Everything is done with one FFT per channel: zero-phase Butterworth band-pass (squared magnitude,
+    equivalent to ``sosfiltfilt``), optional removal of the phase of the NP1 hardware (all-pass
+    inverse of :func:`np1_lfp_response`, the gain is left untouched) and Hilbert transform.
+
+    Parameters
+    ----------
+    lfp : np.ndarray
+        LFP traces, shape ``(n_channels, n_samples)``.
+    fs : float
+        Sampling rate in Hz.
+    band : tuple[float, float]
+        Band-pass corners in Hz.
+    hardware : bool
+        If True, undo the phase shift of the NP1 LFP band hardware (filters and delay).
+    order : int
+        Butterworth order (applied forward and backward).
+
+    Returns
+    -------
+    np.ndarray
+        Phase in radians, shape ``(n_channels, n_samples)``, float32.
+    """
+    ns = lfp.shape[-1]
+    freqs = scipy.fft.rfftfreq(ns, 1 / fs)
+    _, h = sosfreqz(butter(order, band, btype="bandpass", fs=fs, output="sos"), worN=freqs, fs=fs)
+    gain = np.abs(h) ** 2
+    if hardware:
+        gain = gain * np.exp(-1j * np.angle(np1_lfp_response(freqs)))
+    gain[1:] *= 2  # analytic signal: positive frequencies doubled, negative ones zeroed
+    phase = np.zeros(lfp.shape, dtype=np.float32)
+    for k in range(lfp.shape[0]):
+        x = scipy.fft.rfft(lfp[k]) * gain
+        phase[k] = np.angle(scipy.fft.ifft(x, n=ns))  # rfft bins only = positive half of the spectrum
+    return phase
