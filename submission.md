@@ -246,17 +246,17 @@ Spike counts in 50 ms bins from stimulus to outcome of all valid trials (capped 
 
 Options: Brain area 1 | Brain area 2 | Brain area 3 | Not enough data / no differences
 
-**Answer:** TBD
+**Answer:** Not enough data / no differences
 
 | Brain Area | Mean | 95% C.I. | Units |
 |---|---|---|---|
-| Area 1 | | | |
-| Area 2 | | | |
-| Area 3 | | | |
+| Area 1 | 0.047 | [0.035, 0.059] | modularity above null (10 units) |
+| Area 2 | 0.041 | [0.029, 0.053] | modularity above null (10 units) |
+| Area 3 | 0.050 | [0.038, 0.062] | modularity above null (10 units) |
 
 **Explanation:**
 
-TBD
+One functional network per recording (mouse x area) over the whole recording: nodes are units, edges are the pairwise interactions of Q4 (coincidences within 100 ms relative to the correlogram flanks), negative values set to zero. Modularity is that of the best partition found by the Louvain algorithm. As modularity depends on network size and is positive even in random networks, each recording was subsampled to 10 units (20 draws; 20 units and full networks as checks), and we subtracted the modularity of randomised networks that keep each unit's total connection strength (Rubinov and Sporns 2011). Areas were compared with a linear mixed model (random intercept per mouse). All networks are only weakly modular (about 2 communities of 10 units, modularity 0.05 above null) and the areas do not differ (p > 0.3, d < 0.35); the lowest area changes with the measure (raw modularity: area 3, above null: area 2), and only the full networks, whose sizes differ across areas, separate area 2 from area 1 (p = 0.02).
 
 ## Q15
 
@@ -295,5 +295,5 @@ Ratings from 1 (low) to 10 (high).
 | Q11 | 4 | 8 | 4 |
 | Q12 | 7 | 7 | 7 |
 | Q13 | | | |
-| Q14 | | | |
+| Q14 | 4 | 1 | 5 |
 | Q15 | | | |
