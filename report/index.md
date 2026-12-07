@@ -45,3 +45,11 @@ _Shared approaches, inclusion criteria and statistical conventions used across q
 | [Q13. Dimensionality](questions/q13.md) | ✅ No differences | |
 | [Q14. Modularity](questions/q14.md) | ✅ No differences | |
 | [Q15. Signal complexity](questions/q15.md) | ✅ Brain area 1 | |
+
+## Notes on the submission
+
+### Area 3 LFP: the ripple band is filtered out
+
+The area 3 LFP was low-pass filtered during pre-processing (−20 dB at ~118 Hz relative to the 1/f trend, ~−34 dB/octave above). Per channel, a depth-localised band of high-frequency power (50–135 Hz, ~15 channels, consistent with the CA1 pyramidal layer) is visible in 17 of 18 mice, but above ~140 Hz (132–142 Hz across mice) all channels share the same floor and no channel-specific signal is left. Most of the mouse ripple band (150–250 Hz) is therefore lost: the Q3 events (bipolar 120–220 Hz, which cancels the common floor) come from the 120–140 Hz edge of the ripple band and are validated by population spiking bursts, so ripple densities are lower bounds. As the filter attenuates area 3 most, it biases against the Q3 answer (area 3) rather than towards it.
+
+![Area 3 LFP, Welch PSD of every channel relative to the median over channels, one panel per mouse; dashed: Q3 ripple band, 120–220 Hz (`scripts/q03_ripple_band.py`).](figures/q03_ripple_band.png)
